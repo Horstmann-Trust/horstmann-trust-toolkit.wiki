@@ -1,22 +1,64 @@
 # AI reports
 
-Both apps have an **AI report** tab and briefing buttons inside every
-report window.
+Both apps have an **AI report** tab, and every report window (pair
+report, mate prospects, breeding pairs, all-animals survey) carries
+briefing buttons. The idea: the app does all the maths and packaging;
+you bring the AI of your choice for the prose and the judgement call.
 
 ## How it works
 
-1. **Copy briefing** — a structured markdown pack (instructions +
-   computed facts + methodology) goes to the clipboard. Locations,
-   house names, GANs and local IDs are **anonymized** first —
-   `[INSTITUTION_001]` style placeholders, never studbook IDs.
-2. Paste it into your AI tool (or run a local Ollama model —
-   localhost only, nothing leaves the machine).
-3. Paste the reply back → the app **restores the real names** using
-   the saved map and parses actions into a structured table matched
-   against the deterministic check results.
+1. **Copy briefing** — a structured markdown pack is placed on the
+   clipboard: INSTRUCTIONS (what the AI is being asked to produce) +
+   COMPUTED FACTS (kinship, inbreeding, checks, pair scores — already
+   calculated, no guesswork needed) + METHODOLOGY + the questions to
+   answer.
+2. Paste it into your AI tool — ChatGPT, Claude, Gemini, or a local
+   Ollama model (see below).
+3. Paste the reply back into the app → it **restores the real names**
+   using the saved anonymization map and parses the reply's actions
+   into a structured table, matched against the app's own
+   deterministic check results.
+
+## What gets anonymized
+
+Before anything leaves your machine, the **anonymizer** replaces
+identifiers with placeholders:
+
+| Masked | Becomes |
+|---|---|
+| Institution / location names | `[INSTITUTION_001]`, `[INSTITUTION_002]`, … |
+| House / enclosure names | placeholders |
+| GANs (global accession numbers) | placeholders |
+| Local / house IDs | placeholders |
+| **Studbook IDs** | **NOT masked** — the analysis needs them |
+
+The studbook ID stays because every fact in the briefing is keyed to
+it — masking it would make the reply useless. The placeholder map is
+persisted (in QSettings, `HorstmannTrust/ai-shared`), so a report you
+generated days ago can still be restored correctly.
 
 ## "Real names" variants
 
-"Copy AI briefing (real names)" skips masking — the reply needs no
-restore step but real identifiers leave your machine. Choose per
-your data-shar
+"Copy AI briefing (real names)" skips the masking entirely — the
+reply needs no restore step, but real identifiers leave your machine
+and go to whatever AI service you paste into. Choose per your
+data-sharing agreement with the holding institutions. When in doubt,
+use the anonymized variant — the analysis quality is identical; only
+the names differ.
+
+## Local models (Ollama)
+
+If you run a local model via [Ollama](https://ollama.com), the app can
+generate the reply itself — **localhost only, nothing leaves the
+machine**. This is the most private option: no anonymization needed,
+no external service, no data-sharing question at all. Quality depends
+on the model you run; the deterministic facts in the briefing keep
+even small models honest.
+
+## Which briefings exist
+
+- `qc_briefing` — StudbookQC: data-quality findings + context
+- `gen_briefing` — PedigreeGen: whole-population genetics summary
+- `collection_briefing` — per-institution holdings/returns
+- `pair_briefing` — single proposed pairing
+- `mate_briefing` — mate-prospects for one animal

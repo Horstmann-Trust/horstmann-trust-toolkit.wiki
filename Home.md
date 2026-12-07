@@ -8,6 +8,8 @@ Toolkit Initiative). GPLv3, open source.
 [Releases](https://github.com/Horstmann-Trust/horstmann-trust-toolkit/releases) ·
 [Issues](https://github.com/Horstmann-Trust/horstmann-trust-toolkit/issues)**
 
+![Mate matrix](https://github.com/Horstmann-Trust/horstmann-trust-toolkit/wiki/images/pedgen-matematrix.png)
+
 ## The apps
 
 | App | What it does |
@@ -16,6 +18,9 @@ Toolkit Initiative). GPLv3, open source.
 | **PedigreeGen** | Kinship matrix, gene diversity, mate matrix, breeding-pair reports, programme-cycle planning, AI briefing packs |
 | **HTToolkit** | Launcher for both |
 
+Windows (setup.exe, MSI — no admin needed) and macOS (`.pkg`,
+`.dmg` — Intel + Apple Silicon).
+
 ## Wiki contents
 
 - [[Installation]]
@@ -23,7 +28,10 @@ Toolkit Initiative). GPLv3, open source.
 - [[StudbookQC guide]]
 - [[PedigreeGen guide]]
 - [[Programme management]]
-- [[AI reports]]
+- [[Genetics reference]] — kinship bands, F/MK/GD metrics, verdict logic
+- [[File formats]] — .zims/.ped fields, sex codes, pseudo-IDs
+- [[AI reports]] — anonymized briefing packs for external AI
+- [[Troubleshooting]] — Gatekeeper, SmartScreen, common errors
 - [[Building from source]]
 
 > PMx and Species360 ZIMS are products of their respective owners.
