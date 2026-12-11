@@ -30,12 +30,19 @@ identifiers with placeholders:
 | House / enclosure names | placeholders |
 | GANs (global accession numbers) | placeholders |
 | Local / house IDs | placeholders |
-| **Studbook IDs** | **NOT masked** — the analysis needs them |
+| Studbook IDs — animal IDs and parent references | `[SBID_001]`, `[SBID_002]`, … |
 
-The studbook ID stays because every fact in the briefing is keyed to
-it — masking it would make the reply useless. The placeholder map is
-persisted (in QSettings, `HorstmannTrust/ai-shared`), so a report you
-generated days ago can still be restored correctly.
+**Not masked:** parentage *codes* (WILD, UNK, MULT, GROUP and
+asexual codes) — they're conventions, not identities — and IDs
+shorter than 3 characters (too likely to corrupt ordinary numbers in
+the text).
+
+Each placeholder is one consistent animal, so the AI can still reason
+about every record — it just never learns the real number. Because
+sire/dam references are masked with the same map, pedigree structure
+stays intact in the AI's view. The placeholder map is persisted (in
+QSettings, `HorstmannTrust/ai-shared`), so a report you generated
+days ago can still be restored correctly.
 
 ## "Real names" variants
 
